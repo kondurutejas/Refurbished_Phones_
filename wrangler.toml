@@ -1,0 +1,9 @@
+name = "phone-repair-table"
+compatibility_date = "2026-12-09"
+pages_build_output_dir = "dist"
+
+[vars]
+# Default private; switch to "public" only when ready for public launch.
+SITE_VISIBILITY = "private"
+ENVIRONMENT = "production"
+# Set OWNER_SUB, ACCESS_TEAM_DOMAIN, and ACCESS_AUD via Cloudflare Pages Secrets / Env Vars.

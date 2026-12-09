@@ -1,0 +1,80 @@
+/* Design Tokens — Refined Repair Bench at Night
+ * Deep charcoal-slate canvas, crisp graphite surfaces, bone-white text,
+ * and ONE accent: oxidized brass (#DFB15B dark / #8A6112 light),
+ * checked for WCAG AA contrast (>= 4.5:1 for normal text, >= 3:1 for large/UI).
+ */
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Layout */
+  --max-width: 72rem;
+  --content-width: 64rem;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0e1013;
+  --bg-surface: #16191e;
+  --bg-surface-alt: #1d2128;
+  --bg-elevated: #252a33;
+  --border-subtle: #272c35;
+  --border-strong: #3d4452;
+
+  --text-primary: #f4f1ea;     /* bone-white: ~16.8:1 on #0e1013 */
+  --text-secondary: #c0c4cc;   /* crisp cool-warm grey: ~9.8:1 on #0e1013 */
+  --text-muted: #8e94a0;       /* mid grey: ~5.6:1 on #0e1013 */
+
+  /* Single accent: oxidized brass */
+  --accent-brass: #dfb15b;     /* ~9.5:1 on #0e1013, ~8.2:1 on #16191e */
+  --accent-brass-text: #dfb15b;
+  --accent-brass-bg: #262015;
+  --accent-brass-border: #8c6b2f;
+
+  --focus-ring: #f0c875;
+  --rule-track: #1f242c;
+  --rule-segment-border: #363d4a;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #efece4;
+  --bg-elevated: #e5e1d6;
+  --border-subtle: #d8d3c8;
+  --border-strong: #a39c8e;
+
+  --text-primary: #141619;     /* ~16.4:1 on #f7f5f0 */
+  --text-secondary: #3f434a;   /* ~9.1:1 on #f7f5f0 */
+  --text-muted: #585c63;       /* ~6.1:1 on #f7f5f0 */
+
+  /* Single accent: oxidized brass (darkened for WCAG AA on light background) */
+  --accent-brass: #8a6112;     /* ~5.1:1 on #f7f5f0, ~5.5:1 on #ffffff */
+  --accent-brass-text: #7a540e;
+  --accent-brass-bg: #f4ebd8;
+  --accent-brass-border: #9c7222;
+
+  --focus-ring: #7a540e;
+  --rule-track: #e6e2d8;
+  --rule-segment-border: #c2bbb0;
+}

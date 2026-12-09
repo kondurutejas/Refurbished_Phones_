@@ -1,0 +1,129 @@
+[
+  {
+    "id": "apple-iphone-15-us",
+    "brand": "Apple",
+    "model": "Apple iPhone 15",
+    "variant": "Standard, not Plus/Pro/Pro Max",
+    "market": "Global",
+    "silhouette": "iphone-15",
+    "approval": {
+      "by": "owner",
+      "basis": "delegated 2026-12-09"
+    },
+    "grade": {
+      "source": "iFixit",
+      "value": 7,
+      "scale": "0-10",
+      "rubricVersion": "v1.6",
+      "provisional": false,
+      "confirmed": true,
+      "sourceUrl": "https://www.ifixit.com/Device/iPhone_15",
+      "listUrl": "https://www.ifixit.com/repairability/smartphone-repairability-scores",
+      "methodologyUrl": "https://www.ifixit.com/Wiki/Repairability_Scoring_Rubric_v1.6",
+      "history": {
+        "note": "Raised from 4/10 to 7/10",
+        "sourceUrl": "https://www.ifixit.com/News/101397/an-update-on-iphone-repairability-scores",
+        "lastChecked": "2026-12-09"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    "battery": {
+      "status": "unverified",
+      "evidence": "Apple's \"Parts Support for iPhone\" (Apple Support document 120555) lists the iPhone 15 battery as a genuine part in regional copies.",
+      "sourceUrl": "https://support.apple.com/en-es/120555",
+      "entryUrl": "https://support.apple.com/self-service-repair",
+      "taskNote": "Pending verification of a regional Self Service Repair store entry for the iPhone 15 battery.",
+      "lastChecked": "2026-12-09"
+    },
+    "tools": {
+      "guideId": 165733,
+      "guidePublisher": "iFixit",
+      "sourceUrl": "https://www.ifixit.com/Guide/iPhone+15+Battery+Replacement/165733",
+      "guideLastUpdated": "2025-12-02",
+      "difficulty": "Moderate",
+      "timeEstimate": "1-2 hours",
+      "required": [
+        "P2 Pentalobe Screwdriver iPhone",
+        "Tri-point Y000 Screwdriver",
+        "iFixit Opening Picks (Set of 6)",
+        "Suction Handle",
+        "Tweezers",
+        "Spudger",
+        "ESD Safe Blunt Nose Tweezers",
+        "Hair Dryer"
+      ],
+      "optional": [
+        "Heat Gun",
+        "Pipette",
+        "Plastic Cards"
+      ],
+      "consumables": [
+        "iPhone 15 Battery Adhesive Strips",
+        "iPhone 15 Rear Panel Adhesive",
+        "Isopropyl Alcohol",
+        "Microfiber Cleaning Cloths"
+      ],
+      "complete": true,
+      "reviewNote": "Heat source classified by editor (hair dryer unlabeled, heat gun labeled Optional, step text says either). Re-confirm.",
+      "lastChecked": "2026-12-09"
+    }
+  },
+  {
+    "id": "samsung-galaxy-s23-ultra-us",
+    "brand": "Samsung",
+    "model": "Samsung Galaxy S23 Ultra",
+    "variant": "Ultra",
+    "market": "Global",
+    "silhouette": "galaxy-s23-ultra",
+    "approval": {
+      "by": "owner",
+      "basis": "delegated 2026-12-09"
+    },
+    "grade": {
+      "source": "iFixit",
+      "value": 4,
+      "scale": "0-10",
+      "rubricVersion": "v1.6",
+      "provisional": true,
+      "confirmed": false,
+      "sourceUrl": "https://www.ifixit.com/Device/Galaxy_S23_Ultra",
+      "listUrl": "https://www.ifixit.com/repairability/smartphone-repairability-scores",
+      "methodologyUrl": "https://www.ifixit.com/Wiki/Repairability_Scoring_Rubric_v1.6",
+      "provisionalUrl": "https://www.ifixit.com/Wiki/Provisional_Repairability_Scores",
+      "note": "Value read from the score badge on the list page and iFixit's 2023 teardown article; pending device page text confirmation.",
+      "lastChecked": "2026-12-09"
+    },
+    "battery": {
+      "status": "unverified",
+      "evidence": "Samsung newsroom lists the Galaxy S23 series in its Self-Repair program, which is a program list rather than a battery product page. iFixit's S23 battery page lists an aftermarket battery.",
+      "sourceUrl": "https://www.businesswire.com/news/home/20240123050846/en",
+      "entryUrl": "https://www.samsung.com/us/support/self-repair/",
+      "taskNote": "Pending verification of a Samsung or Samsung-authorized listing that names the S23 Ultra battery.",
+      "lastChecked": "2026-12-09"
+    },
+    "tools": {
+      "guideId": 173949,
+      "guidePublisher": "iFixit",
+      "sourceUrl": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Ultra+Battery+Replacement/173949",
+      "pdfUrl": "https://documents.cdn.ifixit.com/pdf/ifixit/guide_173949_en.pdf",
+      "required": [
+        "Phillips #00 Screwdriver",
+        "iOpener",
+        "Suction Handle",
+        "iFixit Opening Picks (Set of 6)",
+        "ESD Safe Blunt Nose Tweezers",
+        "Spudger",
+        "Heat Gun"
+      ],
+      "optional": [],
+      "consumables": [
+        "Samsung Galaxy S23 Ultra Battery Adhesive",
+        "Isopropyl Alcohol",
+        "Microfiber Cleaning Cloths"
+      ],
+      "complete": true,
+      "reviewNote": "The PDF export does not show Optional flags; verify.ts re-reads the web guide.",
+      "lastChecked": "2026-12-09"
+    }
+  }
+]
