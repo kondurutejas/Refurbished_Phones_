@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { PhoneRecord } from '../data/schema';
 import { buildStoryBeats } from '../lib/storyBeats';
+import iphoneBackUrl from '../assets/iphone-15-back.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,9 +26,16 @@ const CRACK_VERTEX_SHADER = `
 const CRACK_FRAGMENT_SHADER = `
   uniform float uProgress;
   uniform float uTime;
+  uniform sampler2D uBackTexture;
+  uniform float uHasTexture;
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewPos;
+
+  float sdRoundedRect(vec2 p, vec2 b, float r) {
+    vec2 q = abs(p) - b + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+  }
 
   vec2 hash22(vec2 p) {
     p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -68,6 +76,12 @@ const CRACK_FRAGMENT_SHADER = `
   }
 
   void main() {
+    // Clip plane to rounded-rectangle silhouette matching the 1.12 x 2.36 back glass
+    vec2 aspectPos = (vUv - 0.5) * vec2(1.12, 2.36);
+    float edgeDist = sdRoundedRect(aspectPos, vec2(0.56, 1.18), 0.14);
+    if (edgeDist > 0.0) discard;
+    float edgeAA = 1.0 - smoothstep(-0.008, 0.0, edgeDist);
+
     vec2 centered = (vUv - 0.5) * vec2(1.0, 2.0);
     float distCenter = length(centered - vec2(0.06, 0.14));
     float crackDist = voronoiCrack(vUv * vec2(6.0, 12.0));
@@ -85,11 +99,13 @@ const CRACK_FRAGMENT_SHADER = `
     float spec = pow(max(dot(normal, halfVec), 0.0), 64.0);
     float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 3.0);
 
-    vec3 baseGlass = vec3(0.09, 0.105, 0.125);
+    vec3 baseGlass = uHasTexture > 0.5
+      ? texture2D(uBackTexture, vUv).rgb
+      : vec3(0.09, 0.105, 0.125);
     vec3 crackColor = vec3(0.87, 0.70, 0.36); // oxidized brass edge reflection
-    vec3 col = mix(baseGlass, crackColor, visibleCrack * 0.75) + vec3(spec * 0.45) + vec3(fresnel * 0.08);
+    vec3 col = mix(baseGlass, crackColor, visibleCrack * 0.78) + vec3(spec * 0.32) + vec3(fresnel * 0.06);
 
-    float alpha = 0.84 + visibleCrack * 0.16;
+    float alpha = edgeAA * (0.96 + visibleCrack * 0.04);
     gl_FragColor = vec4(col, alpha);
   }
 `;
@@ -135,13 +151,39 @@ const ProceduralPhoneScene: React.FC<PhoneSceneProps> = ({ progressRef }) => {
   const duoGroupRef = useRef<THREE.Group>(null);
   const shaderRef = useRef<THREE.ShaderMaterial>(null);
 
+  const [backTexture, setBackTexture] = useState<THREE.Texture | null>(null);
+
   const crackUniforms = useMemo(
     () => ({
       uProgress: { value: 0 },
       uTime: { value: 0 },
+      uBackTexture: { value: new THREE.Texture() },
+      uHasTexture: { value: 0 },
     }),
     []
   );
+
+  useEffect(() => {
+    let active = true;
+    const loader = new THREE.TextureLoader();
+    loader.load(iphoneBackUrl, (tex) => {
+      if (!active) {
+        tex.dispose();
+        return;
+      }
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      tex.needsUpdate = true;
+      setBackTexture(tex);
+      if (shaderRef.current) {
+        shaderRef.current.uniforms.uBackTexture.value = tex;
+        shaderRef.current.uniforms.uHasTexture.value = 1;
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useFrame((state, delta) => {
     const p = progressRef.current;
@@ -398,13 +440,13 @@ const ProceduralPhoneScene: React.FC<PhoneSceneProps> = ({ progressRef }) => {
           </RoundedBox>
         </group>
 
-        {/* Back Glass + Voronoi Crack Shader + iPhone Square Diagonal Camera Island */}
+        {/* Back Glass: Real iPhone 15 back texture + Voronoi Crack & Heal Shader */}
         <group ref={backGlassGroupRef} position={[0, 0, 0.095]}>
           <RoundedBox args={[1.12, 2.36, 0.018]} radius={0.14} smoothness={5} position={[0, 0, -0.005]}>
             <meshStandardMaterial color="#1a1e26" metalness={0.4} roughness={0.2} />
           </RoundedBox>
-          <mesh position={[0, 0, 0.008]}>
-            <planeGeometry args={[1.06, 2.28]} />
+          <mesh position={[0, 0, 0.006]}>
+            <planeGeometry args={[1.12, 2.36]} />
             <shaderMaterial
               ref={shaderRef}
               vertexShader={CRACK_VERTEX_SHADER}
@@ -412,18 +454,6 @@ const ProceduralPhoneScene: React.FC<PhoneSceneProps> = ({ progressRef }) => {
               uniforms={crackUniforms}
               transparent
             />
-          </mesh>
-          {/* Square Camera Island */}
-          <RoundedBox args={[0.5, 0.5, 0.03]} radius={0.08} position={[-0.25, 0.82, 0.018]}>
-            <meshStandardMaterial color="#252a33" metalness={0.7} roughness={0.28} />
-          </RoundedBox>
-          {/* Diagonal dual lenses */}
-          <CameraLens position={[-0.36, 0.93, 0.034]} radius={0.1} />
-          <CameraLens position={[-0.14, 0.71, 0.034]} radius={0.1} />
-          {/* Flash ring */}
-          <mesh position={[-0.14, 0.94, 0.034]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.036, 0.036, 0.01, 16]} />
-            <meshStandardMaterial color="#e8dfc8" metalness={0.2} roughness={0.3} />
           </mesh>
         </group>
       </group>
@@ -461,16 +491,17 @@ const ProceduralPhoneScene: React.FC<PhoneSceneProps> = ({ progressRef }) => {
         rotation={[0.08, -0.22, 0]}
         visible={false}
       >
-        {/* Left: iPhone 15 silhouette (rounded corners, diagonal dual lenses) */}
+        {/* Left: iPhone 15 silhouette with real back texture */}
         <group position={[-0.72, 0, 0]}>
           <RoundedBox args={[0.98, 2.02, 0.1]} radius={0.14} smoothness={5}>
             <meshStandardMaterial color="#2c313a" metalness={0.75} roughness={0.3} />
           </RoundedBox>
-          <RoundedBox args={[0.42, 0.44, 0.025]} radius={0.06} position={[-0.22, 0.7, 0.055]}>
-            <meshStandardMaterial color="#1f232b" metalness={0.6} roughness={0.3} />
-          </RoundedBox>
-          <CameraLens position={[-0.31, 0.8, 0.065]} radius={0.08} />
-          <CameraLens position={[-0.13, 0.6, 0.065]} radius={0.08} />
+          {backTexture && (
+            <mesh position={[0, 0, 0.052]}>
+              <planeGeometry args={[0.96, 1.98]} />
+              <meshStandardMaterial map={backTexture} transparent roughness={0.32} metalness={0.15} />
+            </mesh>
+          )}
         </group>
 
         {/* Right: Galaxy S23 Ultra silhouette (sharper corners, vertical quad lenses) */}
