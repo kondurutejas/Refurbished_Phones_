@@ -25,6 +25,10 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
+  /* Two-phone comparison accents: ember (phone A) and ice (phone B) */
+  --phone-a: #ff8a4c;
+  --phone-b: #5ab8ff;
+
   /* Layout */
   --max-width: 72rem;
   --content-width: 64rem;
@@ -33,12 +37,12 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg-canvas: #0e1013;
-  --bg-surface: #16191e;
-  --bg-surface-alt: #1d2128;
-  --bg-elevated: #252a33;
-  --border-subtle: #272c35;
-  --border-strong: #3d4452;
+  --bg-canvas: #0a0d15;
+  --bg-surface: #121722;
+  --bg-surface-alt: #181e2b;
+  --bg-elevated: #212838;
+  --border-subtle: #232a39;
+  --border-strong: #3a4458;
 
   --text-primary: #f4f1ea;     /* bone-white: ~16.8:1 on #0e1013 */
   --text-secondary: #c0c4cc;   /* crisp cool-warm grey: ~9.8:1 on #0e1013 */
@@ -53,6 +57,8 @@
   --focus-ring: #f0c875;
   --rule-track: #1f242c;
   --rule-segment-border: #363d4a;
+  --phone-a-text: #ff8a4c;
+  --phone-b-text: #5ab8ff;
 }
 
 [data-theme='light'] {
@@ -77,4 +83,7 @@
   --focus-ring: #7a540e;
   --rule-track: #e6e2d8;
   --rule-segment-border: #c2bbb0;
+  /* darker accents for text contrast on light surfaces */
+  --phone-a-text: #b5480f;
+  --phone-b-text: #1666a8;
 }

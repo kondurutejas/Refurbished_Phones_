@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import type { PhoneRecord } from '../data/schema';
 import { ScrollStoryFallback } from './ScrollStoryFallback';
 
-const LazyScrollStory3D = lazy(() => import('./ScrollStory3D'));
+const LazyPhoneDuoHero = lazy(() => import('./PhoneDuoHero'));
 
 function detectWebGLSupport(): boolean {
   if (typeof window === 'undefined') return false;
@@ -78,13 +78,13 @@ export const ScrollStoryContainer: React.FC<ScrollStoryContainerProps> = ({
               style={{ width: `${loadProgress}%` }}
             />
           </div>
-          <a href="#comparison-tool" className="story-skip-link">
-            Skip story to comparison
+          <a href="#refurb-advisor" className="story-skip-link">
+            Skip to comparison
           </a>
         </section>
       }
     >
-      <LazyScrollStory3D phones={phones} />
+      <LazyPhoneDuoHero />
     </Suspense>
   );
 };

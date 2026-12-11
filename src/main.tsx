@@ -9,6 +9,8 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './components/comparison.css';
 import './components/story.css';
+import './components/hero.css';
+import './components/advisor.css';
 import './styles/print.css';
 import App from './App';
 

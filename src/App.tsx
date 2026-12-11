@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollStoryContainer } from './components/ScrollStoryContainer';
 import { ComparisonTool } from './components/ComparisonTool';
+import { RefurbAdvisor } from './components/RefurbAdvisor';
 import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -107,7 +108,7 @@ export const App: React.FC = () => {
   return (
     <>
       <a
-        href={route === '/' ? '#comparison-tool' : '#main-content'}
+        href={route === '/' ? '#refurb-advisor' : '#main-content'}
         className="skip-link"
       >
         {route === '/' ? 'Skip to comparison tool' : 'Skip to main content'}
@@ -123,6 +124,7 @@ export const App: React.FC = () => {
       {route === '/' && (
         <main id="main-content">
           <ScrollStoryContainer phones={catalog} />
+          <RefurbAdvisor />
           <ComparisonTool
             phones={catalog}
             phoneA={phoneA}
