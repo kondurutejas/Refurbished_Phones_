@@ -25,8 +25,8 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Two-phone comparison accents: ember (phone A) and ice (phone B) */
-  --phone-a: #ff8a4c;
+  /* Two-phone comparison accents: burgundy-rose (phone A) and ice (phone B) */
+  --phone-a: #e0607e;
   --phone-b: #5ab8ff;
 
   /* Layout */
@@ -57,7 +57,7 @@
   --focus-ring: #f0c875;
   --rule-track: #1f242c;
   --rule-segment-border: #363d4a;
-  --phone-a-text: #ff8a4c;
+  --phone-a-text: #f07f99;
   --phone-b-text: #5ab8ff;
 }
 
@@ -84,6 +84,6 @@
   --rule-track: #e6e2d8;
   --rule-segment-border: #c2bbb0;
   /* darker accents for text contrast on light surfaces */
-  --phone-a-text: #b5480f;
+  --phone-a-text: #8c1d3a;
   --phone-b-text: #1666a8;
 }

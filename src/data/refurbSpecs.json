@@ -10,7 +10,7 @@
     "wiredChargingW": 40,
     "updatesUntil": 2033,
     "batterySwap": "moderate",
-    "finish": "#c4632f",
+    "finish": "#5c1b2b",
     "estimated": ["batteryMah", "ratedVideoHours", "wiredChargingW", "updatesUntil"]
   },
   {

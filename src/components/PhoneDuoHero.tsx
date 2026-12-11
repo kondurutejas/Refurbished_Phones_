@@ -1,5 +1,5 @@
 /**
- * Scroll-driven 3D hero: an iPhone 18 Pro Max and a Galaxy S26 Ultra fly in
+ * Scroll-driven 3D hero: a burgundy iPhone 18 Pro Max and a Galaxy S26 Ultra fly in
  * from opposite sides, orbit each other while spinning, then settle side by
  * side facing the viewer. Models are procedural (no licensed assets, no logos).
  */
@@ -21,9 +21,9 @@ interface PhoneLook {
 
 const IPHONE: PhoneLook = {
   kind: 'iphone',
-  frame: '#d0703a',
-  back: '#c4632f',
-  wallpaper: ['#ff9a5a', '#a2361b', '#1a0b10'],
+  frame: '#7a2a3c',
+  back: '#5c1b2b',
+  wallpaper: ['#e8778f', '#6e1a32', '#14060b'],
   cornerRadius: 0.17,
   depth: 0.11,
 };
@@ -234,7 +234,7 @@ const IphoneCameras: React.FC = () => {
   return (
     <group position={[0, 0.7, z]} rotation={[0, Math.PI, 0]}>
       <mesh geometry={plateau}>
-        <meshStandardMaterial color="#c86634" metalness={0.92} roughness={0.3} />
+        <meshStandardMaterial color="#6a2233" metalness={0.92} roughness={0.3} />
       </mesh>
       {/* rotated group: +x here is the phone's left when viewed from the back */}
       <group position={[0, 0, 0.04]}>
@@ -341,10 +341,8 @@ const DuoScene: React.FC<DuoSceneProps> = ({ progressRef, pointerRef }) => {
 
   return (
     <>
-      <color attach="background" args={['#070a12']} />
-      <fog attach="fog" args={['#070a12', 7, 14]} />
       <ambientLight intensity={0.25} />
-      <spotLight position={[-4, 4, 4]} angle={0.5} penumbra={1} intensity={60} color="#ff9a5a" />
+      <spotLight position={[-4, 4, 4]} angle={0.5} penumbra={1} intensity={60} color="#ff7c98" />
       <spotLight position={[4, 3, 4]} angle={0.5} penumbra={1} intensity={60} color="#6fc4ff" />
       <directionalLight position={[0, 5, 6]} intensity={1.2} />
 
@@ -361,7 +359,7 @@ const DuoScene: React.FC<DuoSceneProps> = ({ progressRef, pointerRef }) => {
 
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={3} position={[0, 4, -2]} scale={[8, 2, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={2} position={[-5, 1, 2]} rotation-y={Math.PI / 2} scale={[4, 6, 1]} color="#ff8a4c" />
+        <Lightformer form="rect" intensity={2} position={[-5, 1, 2]} rotation-y={Math.PI / 2} scale={[4, 6, 1]} color="#e0607e" />
         <Lightformer form="rect" intensity={2} position={[5, 1, 2]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} color="#5ab8ff" />
         <Lightformer form="ring" intensity={1.5} position={[0, 0, 6]} scale={3} color="#ffffff" />
       </Environment>
@@ -434,7 +432,7 @@ export const PhoneDuoHero: React.FC = () => {
         <div className="duo-hero__glow duo-hero__glow--a" aria-hidden="true" />
         <div className="duo-hero__glow duo-hero__glow--b" aria-hidden="true" />
         <div className="duo-hero__canvas" aria-hidden="true">
-          <Canvas camera={{ position: [0, 0.1, 6], fov: 38 }} dpr={[1, 2]} gl={{ antialias: true }}>
+          <Canvas camera={{ position: [0, 0.1, 6], fov: 38 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
             <DuoScene progressRef={progressRef} pointerRef={pointerRef} />
           </Canvas>
         </div>
